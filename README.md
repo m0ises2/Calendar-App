@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Calendar Countdown
 
-## Getting Started
+A real-time countdown timer to your next Google Calendar meeting. Displays a large HH:MM:SS countdown with full meeting details underneath, including title, time, description, location, meeting link, and attendees.
 
-First, run the development server:
+## Features
+
+- **Real-time countdown** to your next meeting, updating every second
+- **In Progress banner** when a meeting is currently happening, with countdown to the next one
+- **Full meeting details**: title, time range, description, location, video call link (Google Meet/Zoom), and attendees with response status
+- **Auto-refresh**: polls Google Calendar every 2 minutes for changes
+- **Dark/light theme** toggle, persisted across sessions
+- **Google OAuth** sign-in with automatic token refresh
+
+## Tech Stack
+
+- Next.js 16 (App Router, TypeScript)
+- NextAuth.js v5 (Google OAuth)
+- Tailwind CSS v4
+- Google Calendar REST API
+
+## Prerequisites
+
+- Node.js 20+
+- A Google Cloud project with OAuth credentials
+
+## Google Cloud Setup
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/) and create a new project
+2. Navigate to **APIs & Services > Library**, search for **Google Calendar API**, and click **Enable**
+3. Navigate to **APIs & Services > OAuth consent screen**:
+   - Choose **External** user type
+   - Fill in the app name (e.g., "Calendar Countdown"), support email, and developer contact
+   - On the **Scopes** page, add `https://www.googleapis.com/auth/calendar.readonly`
+   - On the **Test users** page, add your Google email address
+4. Navigate to **APIs & Services > Credentials** and click **Create Credentials > OAuth client ID**:
+   - Application type: **Web application**
+   - Authorized JavaScript origins: `http://localhost:3000`
+   - Authorized redirect URIs: `http://localhost:3000/api/auth/callback/google`
+5. Copy the **Client ID** and **Client Secret**
+
+## Installation
+
+```bash
+npm install
+```
+
+## Configuration
+
+Create a `.env.local` file in the project root:
+
+```env
+AUTH_SECRET=<generate with: openssl rand -base64 32>
+AUTH_GOOGLE_ID=<your Google OAuth Client ID>
+AUTH_GOOGLE_SECRET=<your Google OAuth Client Secret>
+```
+
+## Running
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Click "Sign in with Google" to authorize calendar access and see the countdown to your next meeting.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
